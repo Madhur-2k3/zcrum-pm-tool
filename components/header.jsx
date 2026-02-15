@@ -5,10 +5,12 @@ import { SignedIn, SignedOut, SignInButton } from "@clerk/nextjs";
 import { PenBox } from "lucide-react";
 import Image from "next/image";
 import UserMenu from "./user-menu";
+import { checkUser } from "@/lib/checkUser";
 // import { checkUser } from "@/lib/checkUser";
 // import UserLoading from "./user-loading";
 
-const Header = () => {
+const Header = async () => {
+  await checkUser();
   return (
     <header className="container mx-auto">
       <nav className="py-6 px-4 flex justify-between items-center">
